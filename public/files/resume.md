@@ -1,97 +1,76 @@
 # Juan Martin Canguillen
 
-**Buenos Aires, Argentina | jmcanguillen@gmail.com | [linkedin.com/in/mcanguillen](https://www.google.com/search?q=https://linkedin.com/in/mcanguillen) | [portfolio-martin-canguillen.vercel.app**](https://portfolio-martin-canguillen.vercel.app/)
+**La Plata, Buenos Aires, Argentina - Remote (UTC-3) | jmcanguillen@gmail.com | [linkedin.com/in/mcanguillen](https://linkedin.com/in/mcanguillen) | [portfolio-martin-canguillen.vercel.app](https://portfolio-martin-canguillen.vercel.app)**
 
-### **Software Engineer | Backend Developer | Full-Stack Developer**
+### **AI Engineer | Software Engineer**
 
 ---
 
 ## **PROFESSIONAL SUMMARY**
 
-Full Stack Developer with hands-on experience shipping web applications using Django, Node.js/Nest.js and React (TypeScript). Delivered several freelance projects and production features during an internship, including a data-analysis dashboard with interactive charts and ML models. Strong in system design (UML, design patterns), PostgreSQL (raw SQL & ORM), Docker, REST APIs, WebSockets, and automated testing (PyTest). Comfortable in Agile teams, performing code reviews, and deploying to production.
+Software engineer with more than 4 years building production software. I develop web application features, integrate REST APIs and automate processes, with a focus on applying AI to concrete business problems. In my last role I built an automation layer with language models that classifies and routes operational data automatically, cutting manual processing by 40%. I work with Python, Django, Node.js / NestJS, React and PostgreSQL, and use Claude Code daily to review AI-generated code against tests and real behaviour before it ships. Today that means owning services and automation end to end at Singular Innovation.
 
 ---
 
 ## **TECHNICAL SKILLS**
 
-* **Programming:** Python, JavaScript (TypeScript), SQL, Bash, C#, HTML/CSS
-* **Backend:** Django, Node.js, NestJS, PostgreSQL, MySQL, REST APIs, WebSockets
-* **Frontend:** React, TypeScript, React Query, Recharts, responsive design
-* **Data Engineering:** ETL pipelines, data transformation, data validation, quality assurance, graph data structures
-* **DevOps:** Docker, Git, GitHub Actions, CI/CD pipelines, automated testing (PyTest)
-* **Architecture:** System design, UML, design patterns, database modeling
-* **Security & Auth:** JWT, OAuth2, HTTPS/SSL, OWASP best practices
-* **Standards:** ISO/IATA compliance, regulatory compliance, data governance
-* **Methodologies:** Agile (Scrum/Kanban), code reviews, production deployments.
-* **Languages:** English (C2-Advanced) - Spanish (C2-Native) - Portuguese (A2-Beginner)
+* **Programming:** Python, TypeScript, JavaScript, SQL, Bash, HTML/CSS
+* **Backend, APIs & Frontend:** Node.js, NestJS, Django, REST APIs, PostgreSQL, React, Next.js
+* **AI & Automation:** OpenAI / Anthropic APIs, RAG, AI agents, prompt engineering, n8n, Make, Airtable, Human-in-the-Loop
+* **Cloud, DevOps & Testing:** Docker, AWS, GitHub Actions, CI/CD, PyTest, Jest, code review
+* **Standards & Methodologies:** ETL pipelines, data modeling, ISO / IATA compliance, Agile (Scrum/Kanban), production deployments
+* **Languages spoken:** Spanish (native) - English (C2)
 
 ---
 
 ## **PROFESSIONAL EXPERIENCE**
 
-### **Software Engineer - Pergamon Advertising**
+### **AI Engineer - Singular Innovation**
 
-*Remote | Dec 2025 – Present*
+*Remote, US | Oct 2026 – Present*
 
-* Software Engineer delivering end-to-end solutions: analysis, design, backend, frontend, and databases.
+* Ship production workflows on n8n, Make and Airtable over REST APIs and webhooks.
+* Write LLM steps with functional prompts, confidence thresholds and human review routing.
+* Own data modeling, dashboards, docs and cross-functional delivery of stable systems.
 
-### **Freelance Full Stack Web Developer**
+### **Software Engineer - Afrus Impact Technologies Corporation**
 
-*Remote | Sep 2024 – Present*
+*Remote, US | Sep 2025 – Sep 2026*
 
-* Developed web applications for clients using Django and React.
-* Built responsive UIs, REST APIs, and implemented user authentication and admin features.
+* Batch engine for millions of daily leads (Node.js / NestJS), throughput +35%.
+* OpenAI / Anthropic APIs with custom RAG to automate extraction, +40% task efficiency.
+* Vue.js / TypeScript front ends, page load times -25%, with Docker, AWS and GitHub Actions.
 
-### **Data Network Engineer - ITBA**
+### **Software Engineer Intern - Blue Alba**
 
-*Remote | Sep 2025 – Dec 2025*
+*Remote, US | Jun 2025 – Sep 2025*
 
-* Building enterprise-grade ETL pipelines for critical infrastructure network analysis across several global verticals including telecommunications, smart cities, energy grids, and blockchain networks.
+* Owned a standalone MVP end to end in Agile, from requirements to deployment.
+* Peer reviews, 95%+ unit-test coverage and production docs for a 200+ user dashboard.
 
-### **Full Stack Developer - Afrus Org**
+### **Data & Infrastructure Engineer - PhysaFlow**
 
-*Remote | Sep 2025 – Dec 2025*
+*Remote, US | Oct 2024 – May 2025*
 
-* Developing Front and backend features applying software engineering principles.
+* ETL pipelines over GTFS / BGP / AIS / TLE data into relational and graph models, 12 verticals.
+* Compliance and licensing for 20+ official sources, ISO / IATA QA, provenance tracking.
+* PostgreSQL schemas and analytical SQL tuned for sub-second monitoring latency.
 
-### **Software Engineer Intern - Blue Alba LLC**
+### **Full Stack Web Developer - Self-Employed**
 
-*Remote | June 2025 – Sep 2025*
+*Remote, Argentina | Dec 2021 – Oct 2024*
 
-* Full SDLC in a 4-person team: designed UML and features.
-* Implemented a responsive data-analysis dashboard (React + Recharts) and APIs.
-* Containerized with Docker, and managed PostgreSQL migrations and tests.
-
-### **Beach Attendant & Cashier - 1 Hotel / Boucher Brothers**
-
-*Miami Beach, USA | Dec 2023 – Mar 2024 and Dec 2024 – Mar 2025*
-
-* Managed POS operations and high-volume customer service in an international environment.
-
----
-
-## **PROJECTS**
-
-* **Auction Website:** Django, PostgreSQL, Django Channels, WebSockets, JWT, Docker, PyTest. Real-time bidding with role-based auth and resilient DB migrations.
-* **Ticket Management System:** Django + React, REST API, Docker, PyTest. CRUD, admin panel, role-based auth.
-* **Landing Pages (Portfolio + Clients):** Next.js + TypeScript + React.
-* **Portfolio:** SSG/SSR, image optimization, SEO, Vercel, unit tests.
-* **Client:** Responsive, accessible, contact API, performance Lighthouse > 90, Netlify.
-* **CI/CD:** CI (GitHub Actions), Docker.
-
-
+* Built full-stack solutions, including a real-time auction platform for concurrent bidding.
+* 10+ client apps with Next.js, React and Django, 3 weeks faster to launch.
 
 ---
 
 ## **EDUCATION**
 
-* **Bachelor of Science in Computer Software Engineering**
-* Universidad Empresarial Siglo 21 (UES21), Córdoba, Argentina | Oct 2025 – Present
+* **Universidad Empresarial Siglo 21 (UES21)** - B.Sc., Computer Software Engineering, Argentina | Oct 2025 – Jun 2027
+* **Universidad Tecnológica Nacional (UTN)** - B.Sc., Systems Engineering, Argentina | Apr 2022 – Oct 2025
+* **Nuestra Señora de Luján** - High School Diploma, Social Sciences, La Plata, Argentina | 2016 – 2021
 
+---
 
-* **Bachelor in Information Systems Engineering**
-* Universidad Tecnológica Nacional (UTN), La Plata, Argentina | 4th year student | 2022 – Oct 2025
-
-
-* **High School Diploma - Social Sciences**
-* Nuestra Señora de Luján, La Plata, Argentina | 2016 – 2021
+*Last updated: 2026-10-25*

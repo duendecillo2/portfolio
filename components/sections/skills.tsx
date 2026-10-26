@@ -36,27 +36,27 @@ const skillsContent: Record<Language, SkillsContent> = {
     categories: {
       ai: {
         title: "AI & Automation",
-        skills: ["LLM Integration", "RAG/RACS Architectures", "Evolution API", "Local AI Models", "n8n Workflows", "Cursor & Copilot"],
+        skills: ["LLM Integration", "RAG Architectures", "AI Agents", "Prompt Engineering", "Human-in-the-Loop", "OpenAI / Anthropic APIs", "n8n & Make Workflows", "Airtable", "Local AI Models", "Cursor, Copilot & Claude Code"],
       },
       backend: {
         title: "Backend Frameworks",
-        skills: ["Django (Expert)", "NestJS (Expert)", "FastAPI", "Node.js", "Microservices", "REST & GraphQL"],
+        skills: ["Django (Expert)", "NestJS (Expert)", "Node.js", "FastAPI", "REST APIs & Webhooks", "Microservices", "GraphQL"],
       },
       frontend: {
         title: "Frontend & Tools",
-        skills: ["React", "Next.js", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
+        skills: ["React", "Next.js", "Vue.js", "Material UI", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
       },
       data: {
         title: "Data & NoSQL",
-        skills: ["PostgreSQL", "MongoDB (NoSQL)", "Pandas", "ETL Pipelines", "Vector DBs", "Excel/Power BI"],
+        skills: ["PostgreSQL", "Graph Models", "MongoDB (NoSQL)", "Pandas", "ETL Pipelines", "Data Validation", "Vector DBs", "Excel/Power BI"],
       },
       languages: {
         title: "Programming Languages",
-        skills: ["TypeScript", "JavaScript", "Python", "C++", "C#", "C", "SQL", "Bash"],
+        skills: ["TypeScript", "JavaScript", "Python", "SQL", "Bash", "HTML/CSS", "C++", "C#", "C"],
       },
       devops: {
         title: "DevOps & Infrastructure",
-        skills: ["Docker", "GitHub Actions", "Redis", "Linux", "AWS", "Nginx"],
+        skills: ["Docker", "AWS", "GitHub Actions", "CI/CD", "PyTest", "Jest", "Redis", "Linux", "Nginx"],
       },
       electronics: {
         title: "Electronics",
@@ -79,27 +79,27 @@ const skillsContent: Record<Language, SkillsContent> = {
     categories: {
       ai: {
         title: "IA y Automatización",
-        skills: ["Integración de LLM", "Arquitecturas RAG/RACS", "API Evolution", "Modelos de IA Locales", "Workflows con n8n", "Cursor y Copilot"],
+        skills: ["Integración de LLM", "Arquitecturas RAG", "Agentes de IA", "Prompt Engineering", "Human-in-the-Loop", "APIs de OpenAI / Anthropic", "Workflows con n8n y Make", "Airtable", "Modelos de IA Locales", "Cursor, Copilot y Claude Code"],
       },
       backend: {
         title: "Frameworks Backend",
-        skills: ["Django (Experto)", "NestJS (Experto)", "FastAPI", "Node.js", "Microservicios", "REST y GraphQL"],
+        skills: ["Django (Experto)", "NestJS (Experto)", "Node.js", "FastAPI", "APIs REST y Webhooks", "Microservicios", "GraphQL"],
       },
       frontend: {
         title: "Frontend y Herramientas",
-        skills: ["React", "Next.js", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
+        skills: ["React", "Next.js", "Vue.js", "Material UI", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
       },
       data: {
         title: "Datos y NoSQL",
-        skills: ["PostgreSQL", "MongoDB (NoSQL)", "Pandas", "Pipelines ETL", "Bases de Datos Vectoriales", "Excel/Power BI"],
+        skills: ["PostgreSQL", "Modelos de Grafos", "MongoDB (NoSQL)", "Pandas", "Pipelines ETL", "Validación de Datos", "Bases de Datos Vectoriales", "Excel/Power BI"],
       },
       languages: {
         title: "Lenguajes de Programación",
-        skills: ["TypeScript", "JavaScript", "Python", "C++", "C#", "C", "SQL", "Bash"],
+        skills: ["TypeScript", "JavaScript", "Python", "SQL", "Bash", "HTML/CSS", "C++", "C#", "C"],
       },
       devops: {
         title: "DevOps e Infraestructura",
-        skills: ["Docker", "GitHub Actions", "Redis", "Linux", "AWS", "Nginx"],
+        skills: ["Docker", "AWS", "GitHub Actions", "CI/CD", "PyTest", "Jest", "Redis", "Linux", "Nginx"],
       },
       electronics: {
         title: "Electrónica",
@@ -122,27 +122,27 @@ const skillsContent: Record<Language, SkillsContent> = {
     categories: {
       ai: {
         title: "IA e Automação",
-        skills: ["Integração de LLM", "Arquiteturas RAG/RACS", "API Evolution", "Modelos Locais de IA", "Workflows com n8n", "Cursor e Copilot"],
+        skills: ["Integração de LLM", "Arquiteturas RAG", "Agentes de IA", "Prompt Engineering", "Human-in-the-Loop", "APIs OpenAI / Anthropic", "Workflows com n8n e Make", "Airtable", "Modelos Locais de IA", "Cursor, Copilot e Claude Code"],
       },
       backend: {
         title: "Frameworks Backend",
-        skills: ["Django (Especialista)", "NestJS (Especialista)", "FastAPI", "Node.js", "Microsserviços", "REST e GraphQL"],
+        skills: ["Django (Especialista)", "NestJS (Especialista)", "Node.js", "FastAPI", "APIs REST e Webhooks", "Microsserviços", "GraphQL"],
       },
       frontend: {
         title: "Frontend e Ferramentas",
-        skills: ["React", "Next.js", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
+        skills: ["React", "Next.js", "Vue.js", "Material UI", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
       },
       data: {
         title: "Dados e NoSQL",
-        skills: ["PostgreSQL", "MongoDB (NoSQL)", "Pandas", "Pipelines ETL", "Bancos Vetoriais", "Excel/Power BI"],
+        skills: ["PostgreSQL", "Modelos de Grafo", "MongoDB (NoSQL)", "Pandas", "Pipelines ETL", "Validação de Dados", "Bancos Vetoriais", "Excel/Power BI"],
       },
       languages: {
         title: "Linguagens de Programação",
-        skills: ["TypeScript", "JavaScript", "Python", "C++", "C#", "C", "SQL", "Bash"],
+        skills: ["TypeScript", "JavaScript", "Python", "SQL", "Bash", "HTML/CSS", "C++", "C#", "C"],
       },
       devops: {
         title: "DevOps e Infraestrutura",
-        skills: ["Docker", "GitHub Actions", "Redis", "Linux", "AWS", "Nginx"],
+        skills: ["Docker", "AWS", "GitHub Actions", "CI/CD", "PyTest", "Jest", "Redis", "Linux", "Nginx"],
       },
       electronics: {
         title: "Eletrônica",
@@ -165,27 +165,27 @@ const skillsContent: Record<Language, SkillsContent> = {
     categories: {
       ai: {
         title: "ИИ и Автоматизация",
-        skills: ["Интеграция LLM", "Архитектуры RAG/RACS", "API Evolution", "Локальные AI-модели", "n8n Workflow", "Cursor и Copilot"],
+        skills: ["Интеграция LLM", "Архитектуры RAG", "ИИ-агенты", "Prompt Engineering", "Human-in-the-Loop", "API OpenAI / Anthropic", "Workflow на n8n и Make", "Airtable", "Локальные AI-модели", "Cursor, Copilot и Claude Code"],
       },
       backend: {
         title: "Backend Фреймворки",
-        skills: ["Django (Эксперт)", "NestJS (Эксперт)", "FastAPI", "Node.js", "Микросервисы", "REST и GraphQL"],
+        skills: ["Django (Эксперт)", "NestJS (Эксперт)", "Node.js", "FastAPI", "REST API и Webhooks", "Микросервисы", "GraphQL"],
       },
       frontend: {
         title: "Frontend и Инструменты",
-        skills: ["React", "Next.js", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
+        skills: ["React", "Next.js", "Vue.js", "Material UI", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
       },
       data: {
         title: "Данные и NoSQL",
-        skills: ["PostgreSQL", "MongoDB (NoSQL)", "Pandas", "ETL-пайплайны", "Векторные БД", "Excel/Power BI"],
+        skills: ["PostgreSQL", "Графовые модели", "MongoDB (NoSQL)", "Pandas", "ETL-пайплайны", "Валидация данных", "Векторные БД", "Excel/Power BI"],
       },
       languages: {
         title: "Языки Программирования",
-        skills: ["TypeScript", "JavaScript", "Python", "C++", "C#", "C", "SQL", "Bash"],
+        skills: ["TypeScript", "JavaScript", "Python", "SQL", "Bash", "HTML/CSS", "C++", "C#", "C"],
       },
       devops: {
         title: "DevOps и Инфраструктура",
-        skills: ["Docker", "GitHub Actions", "Redis", "Linux", "AWS", "Nginx"],
+        skills: ["Docker", "AWS", "GitHub Actions", "CI/CD", "PyTest", "Jest", "Redis", "Linux", "Nginx"],
       },
       electronics: {
         title: "Электроника",
@@ -208,27 +208,27 @@ const skillsContent: Record<Language, SkillsContent> = {
     categories: {
       ai: {
         title: "AI 与自动化",
-        skills: ["LLM 集成", "RAG/RACS 架构", "Evolution API", "本地 AI 模型", "n8n 工作流", "Cursor 与 Copilot"],
+        skills: ["LLM 集成", "RAG 架构", "AI 智能体", "Prompt Engineering", "Human-in-the-Loop", "OpenAI / Anthropic API", "n8n 与 Make 工作流", "Airtable", "本地 AI 模型", "Cursor、Copilot 与 Claude Code"],
       },
       backend: {
         title: "后端框架",
-        skills: ["Django（专家）", "NestJS（专家）", "FastAPI", "Node.js", "微服务", "REST 与 GraphQL"],
+        skills: ["Django（专家）", "NestJS（专家）", "Node.js", "FastAPI", "REST API 与 Webhooks", "微服务", "GraphQL"],
       },
       frontend: {
         title: "前端与工具",
-        skills: ["React", "Next.js", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
+        skills: ["React", "Next.js", "Vue.js", "Material UI", "TailwindCSS", "HTML/CSS", "Git", "Framer Motion"],
       },
       data: {
         title: "数据与 NoSQL",
-        skills: ["PostgreSQL", "MongoDB（NoSQL）", "Pandas", "ETL 流水线", "向量数据库", "Excel/Power BI"],
+        skills: ["PostgreSQL", "图数据模型", "MongoDB（NoSQL）", "Pandas", "ETL 流水线", "数据校验", "向量数据库", "Excel/Power BI"],
       },
       languages: {
         title: "编程语言",
-        skills: ["TypeScript", "JavaScript", "Python", "C++", "C#", "C", "SQL", "Bash"],
+        skills: ["TypeScript", "JavaScript", "Python", "SQL", "Bash", "HTML/CSS", "C++", "C#", "C"],
       },
       devops: {
         title: "DevOps 与基础设施",
-        skills: ["Docker", "GitHub Actions", "Redis", "Linux", "AWS", "Nginx"],
+        skills: ["Docker", "AWS", "GitHub Actions", "CI/CD", "PyTest", "Jest", "Redis", "Linux", "Nginx"],
       },
       electronics: {
         title: "电子技术",

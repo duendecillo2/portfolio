@@ -81,7 +81,7 @@ export default function ProjectPage() {
             {/* Project Gallery */}
             <section>
               <h2 className="text-xl font-semibold text-gray-200 mb-4">{t("projects.projectGallery")}</h2>
-              <ImageCarousel images={allImages} alt={project.title} />
+              <ImageCarousel images={allImages} alt={project.title} aspect={project.imageAspect} />
             </section>
 
             {/* Demo Video */}

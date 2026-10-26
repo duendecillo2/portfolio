@@ -8,9 +8,10 @@ import { cn } from "@/lib/utils"
 interface ImageCarouselProps {
   images: string[]
   alt: string
+  aspect?: "video" | "portrait"
 }
 
-export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
+export default function ImageCarousel({ images, alt, aspect = "video" }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isLoaded, setIsLoaded] = useState(false)
 
@@ -57,7 +58,8 @@ export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
   return (
     <div
       className={cn(
-        "relative aspect-video bg-gray-800 rounded-lg overflow-hidden opacity-0 transition-opacity duration-500",
+        "relative bg-gray-800 rounded-lg overflow-hidden opacity-0 transition-opacity duration-500",
+        aspect === "portrait" ? "mx-auto w-full max-w-[300px] aspect-[9/19.5]" : "aspect-video",
         isLoaded && "opacity-100",
       )}
     >

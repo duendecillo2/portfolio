@@ -23,67 +23,67 @@ const heroContent: Record<
   en: {
     openToWork: "Open to work",
     basedIn: "Buenos Aires based",
-    role: "Backend Software Engineer",
+    role: "AI Engineer | Software Engineer",
     paragraph1:
-      "I architect scalable server-side systems and robust data pipelines. My expertise lies in NestJS, LLM, Next.js with React, TypeScript, System Design, and Software Architecture.",
+      "I build production software end to end — web application features, REST API integrations and process automation — with a focus on applying AI to concrete business problems. Core stack: Python, Django, Node.js / NestJS, React and PostgreSQL.",
     paragraph2:
-      "With a semi-senior background and +4 years of experience, I combine technical autonomy with a product-driven mindset, bridging the gap between business logic and efficient database architecture.",
+      "In my last role I built an automation layer with language models that classifies and routes operational data automatically, cutting manual processing by 40%. I use Claude Code daily to review AI-generated code against tests and real behaviour before it ships.",
     viewArchitecture: "View Architecture",
     downloadResume: "Download Resume",
     focus: "Focus",
-    focusValue: "System Design",
+    focusValue: "AI & Automation",
   },
   es: {
     openToWork: "Disponible para trabajar",
     basedIn: "Basado en Buenos Aires",
-    role: "Ingeniero de Software Backend",
+    role: "Ingeniero de IA | Ingeniero de Software",
     paragraph1:
-      "Diseño sistemas backend escalables y pipelines de datos robustos. Mi experiencia principal está en NestJS, LLM, Next.js con React, TypeScript, diseño de sistemas y arquitectura de software.",
+      "Construyo software de producción de punta a punta: features web, integraciones de REST APIs y automatización de procesos, con foco en aplicar IA a problemas concretos de negocio. Stack principal: Python, Django, Node.js / NestJS, React y PostgreSQL.",
     paragraph2:
-      "Con un perfil semi-senior y +4 años de experiencia, combino autonomía técnica con una visión orientada a producto, conectando la lógica de negocio con una arquitectura de datos eficiente.",
+      "En mi último rol construí una capa de automatización con modelos de lenguaje que clasifica y rutea datos operacionales en automático, reduciendo el procesamiento manual en un 40%. Uso Claude Code a diario para revisar el código generado por IA contra los tests y el comportamiento real antes de que llegue a producción.",
     viewArchitecture: "Ver Arquitectura",
     downloadResume: "Descargar CV",
     focus: "Enfoque",
-    focusValue: "Diseño de Sistemas",
+    focusValue: "IA y Automatización",
   },
   pt: {
     openToWork: "Disponível para trabalhar",
     basedIn: "Baseado em Buenos Aires",
-    role: "Engenheiro de Software Backend",
+    role: "Engenheiro de IA | Engenheiro de Software",
     paragraph1:
-      "Projeto sistemas backend escaláveis e pipelines de dados robustos. Minha especialidade está em NestJS, LLM, Next.js com React, TypeScript, design de sistemas e arquitetura de software.",
+      "Construo software de produção de ponta a ponta: features web, integrações de REST APIs e automação de processos, com foco em aplicar IA a problemas concretos de negócio. Stack principal: Python, Django, Node.js / NestJS, React e PostgreSQL.",
     paragraph2:
-      "Com perfil semi-sênior e +4 anos de experiência, combino autonomia técnica com mentalidade orientada a produto, conectando lógica de negócio e arquitetura de dados eficiente.",
+      "No meu último papel construí uma camada de automação com modelos de linguagem que classifica e roteia dados operacionais automaticamente, reduzindo o processamento manual em 40%. Uso o Claude Code diariamente para revisar o código gerado por IA contra os testes e o comportamento real antes de ir para produção.",
     viewArchitecture: "Ver Arquitetura",
     downloadResume: "Baixar CV",
     focus: "Foco",
-    focusValue: "Design de Sistemas",
+    focusValue: "IA e Automação",
   },
   ru: {
     openToWork: "Открыт к предложениям",
     basedIn: "Базируюсь в Буэнос-Айресе",
-    role: "Backend Software Engineer",
+    role: "AI-инженер | Software-инженер",
     paragraph1:
-      "Проектирую масштабируемые серверные системы и надежные data-пайплайны. Основной стек: NestJS, LLM, Next.js с React, TypeScript, системный дизайн и архитектура ПО.",
+      "Создаю production-софт end-to-end: веб-фичи, интеграции REST API и автоматизация процессов, с фокусом на применении AI к конкретным бизнес-задачам. Основной стек: Python, Django, Node.js / NestJS, React и PostgreSQL.",
     paragraph2:
-      "Имея semi-senior уровень и +4 года опыта, я совмещаю техническую автономность с продуктовым мышлением, соединяя бизнес-логику и эффективную архитектуру данных.",
+      "В последней роли я построил слой автоматизации на языковых моделях, который автоматически классифицирует и маршрутизирует операционные данные, сократив ручную обработку на 40%. Я ежедневно использую Claude Code, чтобы проверять сгенерированный ИИ код по тестам и реальному поведению до выхода в production.",
     viewArchitecture: "Смотреть Архитектуру",
     downloadResume: "Скачать Резюме",
     focus: "Фокус",
-    focusValue: "Системный Дизайн",
+    focusValue: "ИИ и автоматизация",
   },
   zh: {
     openToWork: "可接受新机会",
     basedIn: "常驻布宜诺斯艾利斯",
-    role: "后端软件工程师",
+    role: "AI 工程师 · 软件工程师",
     paragraph1:
-      "我专注于设计可扩展的服务端系统与稳定的数据管道。核心能力包括 NestJS、LLM、Next.js + React、TypeScript、系统设计与软件架构。",
+      "端到端构建生产级软件：Web 应用功能、REST API 集成与流程自动化，并专注于把 AI 落地到具体的业务问题上。核心技术栈：Python、Django、Node.js / NestJS、React 与 PostgreSQL。",
     paragraph2:
-      "凭借 semi-senior 背景与 4 年以上经验，我将技术自主性与产品思维结合，把业务逻辑与高效数据架构连接起来。",
+      "在最近一份工作中，我构建了基于语言模型的自动化层，自动完成运营数据的分类与路由，人工处理量减少 40%。我每天使用 Claude Code，在 AI 生成的代码上线前对照测试与真实行为进行审查。",
     viewArchitecture: "查看架构",
     downloadResume: "下载简历",
     focus: "专注方向",
-    focusValue: "系统设计",
+    focusValue: "AI 与自动化",
   },
 }
 
@@ -139,13 +139,13 @@ export function Hero() {
             <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-6">
               {language === "en" ? (
                 <>
-                  I architect scalable server-side systems and robust data pipelines. My expertise lies in{" "}
-                  <span className="text-indigo-400 font-semibold">NestJS</span>,{" "}
-                  <span className="text-emerald-400 font-semibold">LLM</span>,{" "}
-                  <span className="text-cyan-400 font-semibold">Next.js with React</span>,{" "}
-                  <span className="text-amber-400 font-semibold">TypeScript</span>,{" "}
-                  <span className="text-purple-400 font-semibold">System Design</span>, and{" "}
-                  <span className="text-pink-400 font-semibold">Software Architecture</span>.
+                  I build production software end to end — web application features, REST API integrations and process automation — with a focus on applying{" "}
+                  <span className="text-indigo-400 font-semibold">AI</span> to concrete business problems. Core stack:{" "}
+                  <span className="text-emerald-400 font-semibold">Python</span>,{" "}
+                  <span className="text-cyan-400 font-semibold">Django</span>,{" "}
+                  <span className="text-amber-400 font-semibold">Node.js / NestJS</span>,{" "}
+                  <span className="text-purple-400 font-semibold">React</span> and{" "}
+                  <span className="text-pink-400 font-semibold">PostgreSQL</span>.
                 </>
               ) : (
                 content.paragraph1
@@ -170,7 +170,7 @@ export function Hero() {
               {content.viewArchitecture}
             </Link>
             <Link
-              href="/files/resume-CanguillenJuanMartin.pdf"
+              href="/files/Canguillen_Juan_Martin_CV.pdf"
               target="_blank"
               className="inline-flex h-12 items-center justify-center rounded-lg border border-gray-700 bg-gray-900/50 px-8 text-sm font-medium text-gray-300 shadow-sm transition-all hover:bg-gray-800 hover:text-white hover:border-gray-600"
             >

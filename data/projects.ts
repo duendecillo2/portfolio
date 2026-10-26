@@ -14,6 +14,7 @@ export interface Project {
   codeUrl?: string
   imageSrc?: string
   images: string[]
+  imageAspect?: "video" | "portrait"
   videoId?: string // YouTube video ID
 }
 
@@ -73,6 +74,25 @@ export function useProjects() {
         "/images/MFWEB4.Png",
       ],
       videoId: "y7x6XbN12sE",
+    },
+    {
+      id: "mundo-app",
+      title: t("projects.project4.title"),
+      description: t("projects.project4.description"),
+      longDescription: t("projects.project4.longDescription"),
+      date: t("projects.project4.date"),
+      techStack: ["Flutter", "Dart", "Riverpod", "FastAPI", "Python", "SQLAlchemy", "PostgreSQL", "Redis", "Firebase", "Docker", "Nginx", "Mercado Pago"],
+      demoUrl: "#",
+      codeUrl: "#",
+      imageSrc: "/images/MFAPP1.jpg",
+      imageAspect: "portrait",
+      images: [
+        "/images/MFAPP1.jpg",
+        "/images/MFAPP3.jpg",
+        "/images/MFAPP2.jpg",
+        "/images/MFAPP4.jpg",
+        "/images/MFAPP5.jpg",
+      ],
     },
     {
       id: "ticket-system",

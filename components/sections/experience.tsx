@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Server, Braces, Cpu } from "lucide-react";
+import { Bot, Braces, Cpu, Database, Server } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/language-context";
 
 interface Job {
@@ -18,12 +18,38 @@ interface Job {
 
 const baseExperience: Job[] = [
   {
-    company: "Afrus Impact Technologies Corporation",
-    role: "Software Engineer",
-    period: "Sep 2025 – Present",
+    company: "Singular Innovation",
+    role: "AI Engineer",
+    period: "Oct 2026 – Present",
     location: "United States · Remote",
     description:
-      "Full-time engineer designing end-to-end a batch working engine that processes millions of leads daily, with scalable microservices and AI-powered workflow automation.",
+      "Owns services and automation end to end: shipping LLM-driven systems that classify and route operational data automatically, cutting manual processing by 40%.",
+    techStack: [
+      "n8n",
+      "Make",
+      "Airtable",
+      "REST APIs",
+      "Webhooks",
+      "LLM Prompting",
+      "AI Agents",
+      "Human-in-the-Loop",
+      "PostgreSQL",
+    ],
+    achievements: [
+      "Ship production workflows on n8n, Make and Airtable over REST APIs and webhooks, with conditional logic, workflow validation and error handling.",
+      "Write LLM steps with functional prompts, confidence thresholds and human review routing, so operational data is classified and routed automatically.",
+      "Own data modeling, dashboards, docs and cross-functional delivery of stable systems, end to end.",
+    ],
+    icon: <Bot className="w-6 h-6" />,
+    color: "bg-rose-500",
+  },
+  {
+    company: "Afrus Impact Technologies Corporation",
+    role: "Software Engineer",
+    period: "Sep 2025 – Sep 2026",
+    location: "United States · Remote",
+    description:
+      "Designed and shipped a batch working engine that processes millions of leads daily, with NestJS microservices over PostgreSQL and AI-powered workflow automation.",
     techStack: [
       "Node.js",
       "NestJS",
@@ -39,11 +65,9 @@ const baseExperience: Job[] = [
       "GitHub Actions",
     ],
     achievements: [
-      "Designed end to end a batch working engine that works with tons of data daily through millions of leads.",
-      "Architected and deployed scalable microservices using Node.js, NestJS, and PostgreSQL, increasing system throughput by 35% and reducing API response times across high-traffic production environments.",
-      "Integrated AI-powered capabilities and custom RAG architectures using OpenAI and Anthropic APIs, automating complex workflow data extraction and boosting end-user task efficiency by 40%.",
-      "Developed responsive frontend applications with Vue.js, TypeScript, and Material UI, improving user interface performance and reducing page load times by 25%.",
-      "Utilized Docker, AWS, and GitHub Actions in daily development and deployment workflows to maintain smooth continuous integration and environment consistency.",
+      "Built a batch engine for millions of daily leads with Node.js / NestJS, increasing system throughput by 35% across high-traffic production environments.",
+      "Integrated OpenAI / Anthropic APIs with custom RAG architectures to automate workflow data extraction, boosting end-user task efficiency by 40%.",
+      "Shipped Vue.js / TypeScript front ends, cutting page load times by 25%, and ran Docker, AWS and GitHub Actions for continuous integration and environment consistency.",
     ],
     icon: <Cpu className="w-6 h-6" />,
     color: "bg-cyan-500",
@@ -52,22 +76,46 @@ const baseExperience: Job[] = [
     company: "Blue Alba",
     role: "Software Engineer Intern",
     period: "Jun 2025 – Sep 2025",
-    location: "New York, United States · Remote",
+    location: "United States · Remote",
     description:
       "Owned the end-to-end technical execution of a standalone MVP in an Agile team, from requirements gathering through production deployment.",
-    techStack: ["Node.js", "NestJS", "PostgreSQL", "TypeScript", "Docker"],
+    techStack: ["Node.js", "NestJS", "PostgreSQL", "TypeScript", "Docker", "Agile", "Jest"],
     achievements: [
-      "Owned the end-to-end technical execution of a standalone MVP software project from initial requirements gathering to final deployment in an Agile environment.",
-      "Collaborated with UX/UI designers and product stakeholders to translate functional specifications into scalable application architecture, delivering the product 2 weeks ahead of schedule.",
-      "Enforced strict code quality standards through peer code reviews and automated unit testing, achieving 95%+ test coverage and delivering comprehensive production-ready documentation.",
+      "Owned a standalone MVP end to end in an Agile team, from requirements gathering to final deployment.",
+      "Enforced code quality standards through peer code reviews and automated unit testing, achieving 95%+ unit-test coverage.",
+      "Delivered production-ready documentation for a dashboard serving 200+ daily users.",
     ],
     icon: <Server className="w-6 h-6" />,
     color: "bg-pink-500",
   },
   {
-    company: "Self Employed",
+    company: "PhysaFlow",
+    role: "Data & Infrastructure Engineer",
+    period: "Oct 2024 – May 2025",
+    location: "United States · Remote",
+    description:
+      "Built enterprise-grade ETL pipelines for critical infrastructure network analysis across 12 global verticals, from multi-source ingestion to relational and graph models.",
+    techStack: [
+      "Python",
+      "ETL Pipelines",
+      "PostgreSQL",
+      "Graph Models",
+      "GTFS / BGP / AIS / TLE",
+      "Data Validation",
+      "ISO / IATA QA",
+    ],
+    achievements: [
+      "Built ETL pipelines over GTFS, BGP, AIS and TLE data into standardized relational and graph models, covering 12 verticals.",
+      "Owned compliance and licensing for 20+ official sources, with ISO / IATA QA frameworks and provenance tracking.",
+      "Optimized PostgreSQL schemas and analytical SQL for sub-second monitoring latency.",
+    ],
+    icon: <Database className="w-6 h-6" />,
+    color: "bg-emerald-500",
+  },
+  {
+    company: "Self-Employed",
     role: "Full Stack Web Developer",
-    period: "Dec 2021 – May 2025",
+    period: "Dec 2021 – Oct 2024",
     location: "Argentina · Remote",
     description:
       "Designed, built, and deployed custom full-stack web solutions for multiple clients, including a real-time auction platform with high-concurrency bidding.",
@@ -81,9 +129,9 @@ const baseExperience: Job[] = [
       "JavaScript",
     ],
     achievements: [
-      "Designed, built, and deployed custom full-stack web solutions, including a real-time auction platform supporting high-concurrency bidding operations.",
-      "Developed secure RESTful APIs and user authentication logic using Django, Python, NestJS, and PostgreSQL, consistently achieving sub-100ms backend response times.",
-      "Delivered 10+ responsive client applications with Next.js, React, and modern JavaScript, meeting end-to-end technical requirements on schedule.",
+      "Built full-stack solutions, including a real-time auction platform supporting concurrent bidding operations.",
+      "Delivered 10+ client apps with Next.js, React and Django, cutting 3 weeks off time-to-launch per project.",
+      "Developed secure RESTful APIs and user authentication logic with Django, Python, NestJS, and PostgreSQL.",
     ],
     icon: <Braces className="w-6 h-6" />,
     color: "bg-purple-500",
@@ -109,35 +157,55 @@ const experienceContent: Record<
         ...baseExperience[0],
         location: "Estados Unidos · Remoto",
         description:
-          "Ingeniero full-time a cargo del diseño end-to-end de un batch working engine que procesa millones de leads por día, con microservicios escalables y automatización de workflows con IA.",
+          "Me hago cargo de los servicios y la automatización de punta a punta: despliego sistemas con LLMs que clasifican y rutean datos operacionales en automático, reduciendo el procesamiento manual en un 40%.",
         achievements: [
-          "Diseñé end-to-end un batch working engine que procesa grandes volúmenes de datos diarios a través de millones de leads.",
-          "Diseñé y desplegué microservicios escalables con Node.js, NestJS y PostgreSQL, aumentando el throughput del sistema en un 35% y reduciendo los tiempos de respuesta en entornos de producción de alto tráfico.",
-          "Integré capacidades de IA y arquitecturas RAG custom con APIs de OpenAI y Anthropic, automatizando extracción de datos en workflows complejos y mejorando la eficiencia del usuario final en un 40%.",
-          "Desarrollé aplicaciones frontend responsivas con Vue.js, TypeScript y Material UI, mejorando el rendimiento de UI y reduciendo los tiempos de carga en un 25%.",
-          "Utilicé Docker, AWS y GitHub Actions en los flujos diarios de desarrollo y despliegue para mantener CI fluida y consistencia de entornos.",
+          "Despliego workflows en producción sobre n8n, Make y Airtable mediante REST APIs y webhooks, con lógica condicional, validación de workflows y manejo de errores.",
+          "Escribo pasos con LLMs usando prompts funcionales, umbrales de confianza y ruteo a revisión humana, para clasificar y enrutar los datos operacionales de forma automática.",
+          "Me hago cargo del modelado de datos, los dashboards, la documentación y el delivery interdisciplinario de sistemas estables, de punta a punta.",
         ],
       },
       {
         ...baseExperience[1],
-        location: "Nueva York, Estados Unidos · Remoto",
+        location: "Estados Unidos · Remoto",
         description:
-          "Lideré la ejecución técnica end-to-end de un MVP independiente en un equipo Agile, desde la toma de requisitos hasta el despliegue en producción.",
+          "Diseñé y desplegué un batch working engine que procesa millones de leads por día, con microservicios en NestJS sobre PostgreSQL y automatización de workflows con IA.",
         achievements: [
-          "Fui dueño de la ejecución técnica end-to-end de un proyecto MVP, desde el relevamiento inicial de requisitos hasta el despliegue final, en un entorno Agile.",
-          "Colaboré con diseñadores UX/UI y stakeholders de producto para traducir especificaciones funcionales en una arquitectura de aplicación escalable, entregando el producto 2 semanas antes de lo previsto.",
-          "Apliqué estándares estrictos de calidad de código mediante code reviews entre pares y tests unitarios automatizados, logrando 95%+ de cobertura y entregando documentación lista para producción.",
+          "Construí un batch engine para millones de leads diarios con Node.js / NestJS, aumentando el throughput del sistema en un 35% en entornos de producción de alto tráfico.",
+          "Integré las APIs de OpenAI / Anthropic con arquitecturas RAG custom para automatizar la extracción de datos en workflows, mejorando la eficiencia del usuario final en un 40%.",
+          "Desplegué frontends con Vue.js / TypeScript, reduciendo los tiempos de carga en un 25%, y operé Docker, AWS y GitHub Actions para mantener CI y consistencia de entornos.",
         ],
       },
       {
         ...baseExperience[2],
+        location: "Estados Unidos · Remoto",
+        description:
+          "Lideré la ejecución técnica end-to-end de un MVP independiente en un equipo Agile, desde la toma de requisitos hasta el despliegue en producción.",
+        achievements: [
+          "Fui dueño de la ejecución end-to-end de un MVP independiente en un equipo Agile, desde el relevamiento inicial de requisitos hasta el despliegue final.",
+          "Apliqué estándares estrictos de calidad de código mediante code reviews entre pares y tests unitarios automatizados, logrando más del 95% de cobertura.",
+          "Entregué documentación lista para producción de un dashboard con más de 200 usuarios diarios.",
+        ],
+      },
+      {
+        ...baseExperience[3],
+        location: "Estados Unidos · Remoto",
+        description:
+          "Construí pipelines ETL de nivel enterprise para el análisis de redes de infraestructura crítica en 12 verticales globales, desde la ingesta multi-fuente hasta modelos relacionales y de grafos.",
+        achievements: [
+          "Construí pipelines ETL sobre datos GTFS, BGP, AIS y TLE hacia modelos relacionales y de grafos estandarizados, cubriendo 12 verticales.",
+          "Me hice cargo del cumplimiento y las licencias de más de 20 fuentes oficiales, con frameworks de QA ISO / IATA y trazabilidad de procedencia.",
+          "Optimicé schemas de PostgreSQL y SQL analítico para una latencia de monitoreo sub-segundo.",
+        ],
+      },
+      {
+        ...baseExperience[4],
         location: "Argentina · Remoto",
         description:
           "Diseñé, construí y desplegué soluciones web full-stack a medida para múltiples clientes, incluyendo una plataforma de subastas en tiempo real con concurrencia alta.",
         achievements: [
-          "Diseñé, construí y desplegué soluciones web full-stack a medida, incluyendo una plataforma de subastas en tiempo real con operaciones de puja de alta concurrencia.",
-          "Desarrollé APIs RESTful seguras y lógica de autenticación con Django, Python, NestJS y PostgreSQL, logrando consistentemente tiempos de respuesta backend sub-100ms.",
-          "Entregué más de 10 aplicaciones responsivas para clientes con Next.js, React y JavaScript moderno, cumpliendo los requisitos técnicos end-to-end en plazo.",
+          "Construí soluciones full-stack, incluyendo una plataforma de subastas en tiempo real con operaciones de puja concurrentes.",
+          "Entregué más de 10 aplicaciones para clientes con Next.js, React y Django, recortando 3 semanas del time-to-launch por proyecto.",
+          "Desarrollé APIs RESTful seguras y lógica de autenticación con Django, Python, NestJS y PostgreSQL.",
         ],
       },
     ],
@@ -151,35 +219,55 @@ const experienceContent: Record<
         ...baseExperience[0],
         location: "Estados Unidos · Remoto",
         description:
-          "Engenheiro full-time responsável pelo design end-to-end de um batch working engine que processa milhões de leads por dia, com microsserviços escaláveis e automação de workflows com IA.",
+          "Responsável por serviços e automação de ponta a ponta: entrego sistemas com LLMs que classificam e roteiam dados operacionais automaticamente, reduzindo o processamento manual em 40%.",
         achievements: [
-          "Desenhei end-to-end um batch working engine que processa grandes volumes de dados diários através de milhões de leads.",
-          "Arquitecturei e implantei microsserviços escaláveis com Node.js, NestJS e PostgreSQL, aumentando o throughput do sistema em 35% e reduzindo tempos de resposta em ambientes de produção de alto tráfego.",
-          "Integrei capacidades de IA e arquiteturas RAG customizadas com APIs da OpenAI e Anthropic, automatizando extração de dados em workflows complexos e aumentando a eficiência do usuário final em 40%.",
-          "Desenvolvi aplicações frontend responsivas com Vue.js, TypeScript e Material UI, melhorando o desempenho da UI e reduzindo tempos de carregamento em 25%.",
-          "Utilizei Docker, AWS e GitHub Actions nos fluxos diários de desenvolvimento e deploy para manter CI fluida e consistência de ambientes.",
+          "Entrego workflows em produção sobre n8n, Make e Airtable via REST APIs e webhooks, com lógica condicional, validação de workflows e tratamento de erros.",
+          "Escrevo etapas com LLMs usando prompts funcionais, limiares de confiança e roteamento para revisão humana, automatizando a classificação e o roteamento dos dados operacionais.",
+          "Cuido do modelamento de dados, dashboards, documentação e entrega cross-functional de sistemas estáveis, de ponta a ponta.",
         ],
       },
       {
         ...baseExperience[1],
-        location: "Nova York, Estados Unidos · Remoto",
+        location: "Estados Unidos · Remoto",
         description:
-          "Liderei a execução técnica end-to-end de um MVP independente em um time Agile, desde o levantamento de requisitos até o deploy em produção.",
+          "Projetei e entreguei um batch working engine que processa milhões de leads por dia, com microsserviços em NestJS sobre PostgreSQL e automação de workflows com IA.",
         achievements: [
-          "Fui dono da execução técnica end-to-end de um projeto MVP, do levantamento inicial de requisitos ao deploy final, em um ambiente Agile.",
-          "Colaborei com designers de UX/UI e stakeholders de produto para traduzir especificações funcionais em uma arquitetura de aplicação escalável, entregando o produto 2 semanas antes do prazo.",
-          "Apliquei padrões rígidos de qualidade de código via code reviews entre pares e testes unitários automatizados, alcançando 95%+ de cobertura e entregando documentação pronta para produção.",
+          "Construí um batch engine para milhões de leads diários com Node.js / NestJS, aumentando o throughput do sistema em 35% em ambientes de produção de alto tráfego.",
+          "Integrei as APIs da OpenAI / Anthropic com arquiteturas RAG customizadas para automatizar a extração de dados em workflows, elevando a eficiência do usuário final em 40%.",
+          "Entreguei frontends com Vue.js / TypeScript, reduzindo o tempo de carregamento em 25%, e operei Docker, AWS e GitHub Actions para manter CI e consistência de ambientes.",
         ],
       },
       {
         ...baseExperience[2],
+        location: "Estados Unidos · Remoto",
+        description:
+          "Liderei a execução técnica end-to-end de um MVP independente em um time Agile, do levantamento de requisitos ao deploy em produção.",
+        achievements: [
+          "Fui dono da execução end-to-end de um MVP independente em um time Agile, do levantamento inicial de requisitos ao deploy final.",
+          "Impusi padrões rigorosos de qualidade de código via code reviews entre pares e testes unitários automatizados, alcançando mais de 95% de cobertura.",
+          "Entreguei documentação pronta para produção de um dashboard com mais de 200 usuários diários.",
+        ],
+      },
+      {
+        ...baseExperience[3],
+        location: "Estados Unidos · Remoto",
+        description:
+          "Construí pipelines ETL de nível enterprise para análise de redes de infraestrutura crítica em 12 verticais globais, da ingestão multi-fonte aos modelos relacionais e de grafos.",
+        achievements: [
+          "Construí pipelines ETL sobre dados GTFS, BGP, AIS e TLE em modelos relacionais e de grafos padronizados, cobrindo 12 verticais.",
+          "Assumi conformidade e licenciamento de mais de 20 fontes oficiais, com frameworks de QA ISO / IATA e rastreabilidade de proveniência.",
+          "Otimizei schemas de PostgreSQL e SQL analítico para latência de monitoramento abaixo de um segundo.",
+        ],
+      },
+      {
+        ...baseExperience[4],
         location: "Argentina · Remoto",
         description:
-          "Desenhei, construí e implantei soluções web full-stack sob medida para múltiplos clientes, incluindo uma plataforma de leilões em tempo real com alta concorrência.",
+          "Projetei, construí e implantei soluções web full-stack sob medida para múltiplos clientes, incluindo uma plataforma de leilões em tempo real com alta concorrência.",
         achievements: [
-          "Desenhei, construí e implantei soluções web full-stack sob medida, incluindo uma plataforma de leilões em tempo real com operações de lance de alta concorrência.",
-          "Desenvolvi APIs RESTful seguras e lógica de autenticação com Django, Python, NestJS e PostgreSQL, alcançando consistentemente tempos de resposta backend sub-100ms.",
-          "Entreguei mais de 10 aplicações responsivas para clientes com Next.js, React e JavaScript moderno, cumprindo os requisitos técnicos end-to-end dentro do prazo.",
+          "Construí soluções full-stack, incluindo uma plataforma de leilões em tempo real com operações de lance concorrentes.",
+          "Entreguei mais de 10 aplicações para clientes com Next.js, React e Django, cortando 3 semanas do time-to-launch por projeto.",
+          "Desenvolvi APIs RESTful seguras e lógica de autenticação com Django, Python, NestJS e PostgreSQL.",
         ],
       },
     ],
@@ -193,35 +281,55 @@ const experienceContent: Record<
         ...baseExperience[0],
         location: "США · Удалённо",
         description:
-          "Full-time инженер, отвечающий за end-to-end проектирование batch working engine, обрабатывающего миллионы лидов в день, с масштабируемыми микросервисами и AI-автоматизацией workflow.",
+          "Отвечаю за сервисы и автоматизацию end-to-end: создаю LLM-системы, которые автоматически классифицируют и маршрутизируют операционные данные, сокращая ручную обработку на 40%.",
         achievements: [
-          "Спроектировал end-to-end batch working engine, ежедневно обрабатывающий большие объёмы данных через миллионы лидов.",
-          "Спроектировал и развернул масштабируемые микросервисы на Node.js, NestJS и PostgreSQL, увеличив пропускную способность системы на 35% и сократив время отклика API в высоконагруженных production-средах.",
-          "Интегрировал AI-возможности и кастомные RAG-архитектуры с API OpenAI и Anthropic, автоматизировав извлечение данных в сложных workflow и повысив эффективность конечного пользователя на 40%.",
-          "Разработал адаптивные frontend-приложения на Vue.js, TypeScript и Material UI, улучшив производительность UI и сократив время загрузки страниц на 25%.",
-          "Использовал Docker, AWS и GitHub Actions в ежедневных процессах разработки и деплоя для поддержания бесперебойного CI и консистентности сред.",
+          "Выпускаю production-workflows на n8n, Make и Airtable через REST API и webhooks, с условной логикой, валидацией workflows и обработкой ошибок.",
+          "Пишу LLM-шаги с функциональными промптами, порогами уверенности и маршрутизацией на человеческую проверку, автоматизируя классификацию и маршрутизацию операционных данных.",
+          "Отвечаю за моделирование данных, дашборды, документацию и кросс-функциональную поставку стабильных систем end-to-end.",
         ],
       },
       {
         ...baseExperience[1],
-        location: "Нью-Йорк, США · Удалённо",
+        location: "США · Удалённо",
         description:
-          "Отвечал за end-to-end техническое выполнение самостоятельного MVP в Agile-команде — от сбора требований до продакшн-деплоя.",
+          "Спроектировал и развернул batch working engine, обрабатывающий миллионы лидов в день, на микросервисах NestJS поверх PostgreSQL с AI-автоматизацией workflow.",
         achievements: [
-          "Был владельцем end-to-end технического выполнения MVP-проекта — от первичного сбора требований до финального деплоя в Agile-среде.",
-          "Сотрудничал с UX/UI-дизайнерами и продуктовыми стейкхолдерами для трансляции функциональных спецификаций в масштабируемую архитектуру приложения, поставив продукт на 2 недели раньше срока.",
-          "Обеспечил строгие стандарты качества кода через peer code review и автоматизированное юнит-тестирование, достигнув 95%+ покрытия и подготовив полную production-ready документацию.",
+          "Построил batch engine для миллионов лидов в день на Node.js / NestJS, увеличив пропускную способность на 35% в высоконагруженных production-средах.",
+          "Интегрировал API OpenAI / Anthropic с кастомными RAG-архитектурами для автоматизации извлечения данных в workflow, повысив эффективность конечного пользователя на 40%.",
+          "Выпустил фронтенды на Vue.js / TypeScript, сократив время загрузки страниц на 25%, и использовал Docker, AWS и GitHub Actions для CI и единообразия сред.",
         ],
       },
       {
         ...baseExperience[2],
+        location: "США · Удалённо",
+        description:
+          "Отвечал за end-to-end техническое выполнение самостоятельного MVP в Agile-команде — от сбора требований до продакшн-деплоя.",
+        achievements: [
+          "Был владельцем end-to-end выполнения независимого MVP в Agile-команде — от первичного сбора требований до финального деплоя.",
+          "Обеспечил строгие стандарты качества кода через peer code review и автоматизированное юнит-тестирование, достигнув более 95% покрытия.",
+          "Подготовил production-ready документацию для дашборда с более чем 200 ежедневными пользователями.",
+        ],
+      },
+      {
+        ...baseExperience[3],
+        location: "США · Удалённо",
+        description:
+          "Построил ETL-пайплайны enterprise-уровня для анализа сетей критической инфраструктуры в 12 глобальных вертикалях — от multi-source ingestion до реляционных и графовых моделей.",
+        achievements: [
+          "Построил ETL-пайплайны над данными GTFS, BGP, AIS и TLE в стандартизированные реляционные и графовые модели, покрыв 12 вертикалей.",
+          "Отвечал за compliance и лицензирование более 20 официальных источников, с QA-фреймворками ISO / IATA и трассировкой происхождения данных.",
+          "Оптимизировал схемы PostgreSQL и аналитический SQL для субсекундной латентности мониторинга.",
+        ],
+      },
+      {
+        ...baseExperience[4],
         location: "Аргентина · Удалённо",
         description:
           "Проектировал, создавал и разворачивал кастомные full-stack web-решения для множества клиентов, включая real-time аукционную платформу с высокой конкурентностью ставок.",
         achievements: [
-          "Спроектировал, собрал и развернул кастомные full-stack web-решения, включая real-time аукционную платформу с высококонкурентными операциями ставок.",
-          "Разработал защищённые RESTful API и логику аутентификации на Django, Python, NestJS и PostgreSQL, стабильно удерживая sub-100ms backend response time.",
-          "Поставил более 10 адаптивных клиентских приложений на Next.js, React и современном JavaScript в срок и в соответствии с end-to-end техническими требованиями.",
+          "Создавал full-stack решения, включая real-time аукционную платформу с конкурентными операциями ставок.",
+          "Поставил более 10 приложений для клиентов на Next.js, React и Django, сокращая время до запуска на 3 недели в каждом проекте.",
+          "Разработал защищённые RESTful API и логику аутентификации на Django, Python, NestJS и PostgreSQL.",
         ],
       },
     ],
@@ -235,35 +343,55 @@ const experienceContent: Record<
         ...baseExperience[0],
         location: "美国 · 远程",
         description:
-          "全职工程师，end-to-end 设计一个每日处理数百万条线索的批处理引擎，并构建可扩展微服务与 AI 驱动的流程自动化能力。",
+          "端到端负责服务与自动化：交付基于 LLM 的系统，自动完成运营数据的分类与路由，人工处理量减少 40%。",
         achievements: [
-          "End-to-end 设计了一个每日处理海量数据、覆盖数百万条线索的批处理引擎。",
-          "使用 Node.js、NestJS 和 PostgreSQL 架构并部署可扩展微服务，将系统吞吐量提升 35%，并降低高流量生产环境下的 API 响应时间。",
-          "集成 AI 能力与基于 OpenAI 和 Anthropic API 的定制 RAG 架构，自动化复杂工作流中的数据提取，将终端用户任务效率提升 40%。",
-          "使用 Vue.js、TypeScript 与 Material UI 开发响应式前端应用，提升 UI 性能并将页面加载时间降低 25%。",
-          "在日常开发与部署流程中使用 Docker、AWS 与 GitHub Actions，维持顺畅的持续集成与一致的环境。",
+          "基于 n8n、Make 和 Airtable，通过 REST API 与 webhook 交付生产级工作流，包含条件逻辑、工作流校验与错误处理。",
+          "编写 LLM 步骤，使用功能化提示词、置信度阈值与人工复核路由，实现运营数据的自动分类与分发。",
+          "端到端负责数据建模、仪表盘、文档以及跨职能的稳定系统交付。",
         ],
       },
       {
         ...baseExperience[1],
-        location: "纽约, 美国 · 远程",
+        location: "美国 · 远程",
         description:
-          "在 Agile 团队中独立负责一个 MVP 项目从需求收集到生产部署的端到端技术执行。",
+          "设计并交付每日处理数百万条线索的批处理引擎，基于 PostgreSQL 的 NestJS 微服务，并结合 AI 工作流自动化。",
         achievements: [
-          "在 Agile 环境中，独立负责一个独立 MVP 项目从最初需求收集到最终部署的端到端技术执行。",
-          "与 UX/UI 设计师与产品方协作，将功能规格转化为可扩展的应用架构，提前 2 周交付产品。",
-          "通过同行代码评审与自动化单元测试执行严格的代码质量标准，覆盖率达 95%+，并交付完整的生产就绪文档。",
+          "使用 Node.js / NestJS 构建每日处理数百万条线索的批处理引擎，在高流量生产环境中将系统吞吐量提升 35%。",
+          "集成 OpenAI / Anthropic API 与定制 RAG 架构，实现工作流数据抽取自动化，将终端用户任务效率提升 40%。",
+          "交付 Vue.js / TypeScript 前端，页面加载时间降低 25%，并使用 Docker、AWS 与 GitHub Actions 维持持续集成与环境一致性。",
         ],
       },
       {
         ...baseExperience[2],
+        location: "美国 · 远程",
+        description:
+          "在 Agile 团队中独立负责一个 MVP 项目从需求收集到生产部署的端到端技术执行。",
+        achievements: [
+          "在 Agile 团队中端到端负责独立 MVP，从最初需求收集到最终部署。",
+          "通过同行代码评审与自动化单元测试执行严格的代码质量标准，测试覆盖率达 95%+。",
+          "为服务 200+ 日活用户的仪表盘交付生产就绪文档。",
+        ],
+      },
+      {
+        ...baseExperience[3],
+        location: "美国 · 远程",
+        description:
+          "为 12 个全球垂直领域的关键基础设施网络分析构建企业级 ETL 管道，从多源采集到关系模型与图模型。",
+        achievements: [
+          "构建 GTFS、BGP、AIS 与 TLE 数据的 ETL 管道，输出标准化关系模型与图模型，覆盖 12 个垂直领域。",
+          "负责 20+ 官方数据源的合规与授权，建立 ISO / IATA 质量保证框架并追踪数据来源。",
+          "优化 PostgreSQL 模式与分析型 SQL，将监控延迟控制在亚秒级。",
+        ],
+      },
+      {
+        ...baseExperience[4],
         location: "阿根廷 · 远程",
         description:
           "为多个客户设计、构建并部署定制化全栈 Web 解决方案，包括支持高并发出价的实时拍卖平台。",
         achievements: [
-          "设计、构建并部署定制化全栈 Web 解决方案，包括支持高并发出价的实时拍卖平台。",
-          "使用 Django、Python、NestJS 与 PostgreSQL 开发安全 RESTful API 与用户认证逻辑，后端响应时间稳定低于 100ms。",
-          "使用 Next.js、React 与现代 JavaScript 交付 10+ 个响应式客户应用，按时满足端到端技术需求。",
+          "构建全栈解决方案，包括支持并发出价的实时拍卖平台。",
+          "使用 Next.js、React 与 Django 交付 10+ 客户应用，每个项目的上线时间缩短 3 周。",
+          "使用 Django、Python、NestJS 与 PostgreSQL 开发安全的 RESTful API 与用户认证逻辑。",
         ],
       },
     ],
