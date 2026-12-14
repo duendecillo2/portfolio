@@ -1,97 +1,160 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { useLanguage } from "@/contexts/language-context"
 import LanguageSwitcher from "@/components/ui/language-switcher"
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState("")
   const { t } = useLanguage()
+  const reduceMotion = useReducedMotion()
 
   const navItems = [
-    { name: t("nav.skills"), href: "#skills" },
-    { name: t("nav.experience"), href: "#experience" },
-    { name: t("nav.education"), href: "#education" },
-    { name: t("nav.certifications"), href: "#certifications" },
-    { name: t("nav.global"), href: "#international" },
-    { name: t("nav.projects"), href: "#projects" },
-    { name: t("nav.contact"), href: "#contact" },
+    { id: "about", label: t("nav.about"), index: "01" },
+    { id: "skills", label: t("nav.skills"), index: "02" },
+    { id: "projects", label: t("nav.projects"), index: "03" },
+    { id: "experience", label: t("nav.experience"), index: "04" },
+    { id: "education", label: t("nav.education"), index: "05" },
+    { id: "certifications", label: t("nav.certifications"), index: "06" },
+    { id: "international", label: t("nav.global"), index: "07" },
+    { id: "contact", label: t("nav.contact"), index: "08" },
   ]
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => section !== null)
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    if (sections.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (visible) setActive(visible.target.id)
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false)
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = previous
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [isOpen])
+
   return (
-    <nav
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border" : "bg-transparent",
-      )}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link
-            href="/"
-            className="text-xl font-bold tracking-tight text-primary hover:opacity-80 transition-opacity"
-          >
-            MC
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="shell">
+        <div className="flex h-16 items-center justify-between gap-6">
+          <Link href="/" className="group inline-flex items-baseline gap-2 text-ink" aria-label="Juan Martin Canguillen — home">
+            <span className="font-mono text-[11px] font-medium tracking-[0.2em]">JMC</span>
+            <span className="hidden font-serif text-lg italic leading-none sm:inline">Juan Martin Canguillen</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-200 group-hover:scale-150" aria-hidden="true" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary">
             {navItems.map((item) => (
               <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
+                key={item.id}
+                href={`/#${item.id}`}
+                className={cn(
+                  "relative py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-200",
+                  active === item.id ? "text-ink" : "text-stone hover:text-ink",
+                )}
               >
-                {item.name}
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300",
+                    active === item.id ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
               </Link>
             ))}
-          </div>
+          </nav>
 
-          <div className="hidden md:block">
+          <div className="flex items-center gap-3">
             <LanguageSwitcher />
-          </div>
-
-          {/* Mobile Navigation Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            <LanguageSwitcher />
-            <button onClick={() => setIsOpen(!isOpen)} className="text-muted-foreground hover:text-primary transition-colors">
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <Link
+              href="#contact"
+              className="hidden h-9 items-center border border-ink bg-ink px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper transition-colors hover:border-accent-hover hover:bg-accent-hover md:inline-flex"
+            >
+              {t("nav.contact")}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsOpen((value) => !value)}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              className="inline-flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-accent-ink xl:hidden"
+            >
+              {isOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-lg border-b border-border">
-          <div className="container mx-auto px-4 py-4 space-y-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="block py-2 text-base font-medium text-muted-foreground hover:text-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
+      <AnimatePresence>
+        {isOpen ? (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto bg-paper xl:hidden"
+          >
+            <nav className="shell flex min-h-full flex-col justify-between py-8" aria-label="Mobile">
+              <ul className="border-t border-line">
+                {navItems.map((item, index) => (
+                  <motion.li
+                    key={item.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: index * 0.04, ease: "easeOut" }}
+                    className="border-b border-line"
+                  >
+                    <Link
+                      href={`/#${item.id}`}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-baseline justify-between gap-4 py-4"
+                    >
+                      <span className="font-serif text-3xl leading-none text-ink sm:text-4xl">{item.label}</span>
+                      <span className="font-mono text-[10px] tracking-[0.16em] text-stone">{item.index}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+                <span>La Plata, AR · UTC−3</span>
+                <a href="mailto:jmcanguillen@gmail.com" className="link-line text-ink">
+                  jmcanguillen@gmail.com
+                </a>
+              </div>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </header>
   )
 }
 

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Globe, Plane, Languages, MessageCircle } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/language-context";
+import { Reveal, SectionHeading } from "@/components/ui/reveal";
 
 const internationalContent: Record<
   Language,
@@ -187,126 +186,88 @@ const internationalContent: Record<
 }
 
 export function International() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const content = internationalContent[language]
 
   return (
-    <section id="international" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mb-12"
-      >
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
-          {content.titleStart} <span className="text-indigo-500">{content.titleAccent}</span>
-        </h2>
-        <div className="h-1 w-20 bg-indigo-500 rounded-full mb-6"></div>
-        <p className="text-gray-400 max-w-2xl text-lg">
-          {content.subtitle}
-        </p>
-      </motion.div>
+    <section id="international" className="scroll-mt-20 border-t border-line py-20 md:py-28">
+      <div className="shell">
+        <SectionHeading
+          index="07"
+          label={t("nav.global")}
+          aside="03 languages"
+          title={
+            <>
+              {content.titleStart} <em className="italic text-accent">{content.titleAccent}</em>
+            </>
+          }
+          subtitle={content.subtitle}
+        />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Languages Column */}
-        <div className="lg:col-span-1 space-y-6">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="p-6 rounded-xl bg-card/40 backdrop-blur-sm border border-white/5"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
-                <Languages className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white">{content.languagesTitle}</h3>
+        <div className="mt-12 grid grid-cols-12 gap-x-4 gap-y-12 md:mt-16">
+          <Reveal className="col-span-12 lg:col-span-5 lg:pr-8">
+            <h3 className="eyebrow text-stone">{content.languagesTitle}</h3>
+            <dl className="mt-4 border-t border-line">
+              {[
+                { name: content.spanish, level: content.spanishLevel },
+                { name: content.english, level: content.englishLevel },
+                { name: content.portuguese, level: content.portugueseLevel },
+              ].map((item) => (
+                <div key={item.name} className="flex items-baseline justify-between gap-4 border-b border-line py-4">
+                  <dt className="display-title text-[clamp(1.7rem,2.7vw,2.5rem)] leading-none text-ink">{item.name}</dt>
+                  <dd className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone">{item.level}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 border-t border-line pt-5">
+              <h4 className="font-sans text-base font-semibold tracking-tight text-ink">{content.adaptabilityTitle}</h4>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">{content.adaptabilityDescription}</p>
             </div>
-            
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 font-medium">{content.spanish}</span>
-                <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded">{content.spanishLevel}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 font-medium">{content.english}</span>
-                <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded">{content.englishLevel}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 font-medium">{content.portuguese}</span>
-                <span className="text-xs font-mono text-purple-400 bg-purple-500/10 px-2 py-1 rounded">{content.portugueseLevel}</span>
-              </div>
+          </Reveal>
+
+          <Reveal className="col-span-12 lg:col-span-7 lg:border-l lg:border-line lg:pl-8" delay={0.1}>
+            <h3 className="eyebrow text-stone">{content.workTravelTitle}</h3>
+            <div className="mt-4 border-t border-line">
+              {[
+                {
+                  title: content.job1Title,
+                  place: content.job1Place,
+                  period: content.job1Period,
+                  description: content.job1Description,
+                  badges: [content.job1Badge1, content.job1Badge2],
+                },
+                {
+                  title: content.job2Title,
+                  place: content.job2Place,
+                  period: content.job2Period,
+                  description: content.job2Description,
+                  badges: [content.job2Badge1, content.job2Badge2],
+                },
+              ].map((job, index) => (
+                <article key={job.title} className="group grid grid-cols-12 gap-x-4 gap-y-3 border-b border-line py-6 md:py-7">
+                  <div className="col-span-12 md:col-span-4">
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-accent-ink">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-stone">{job.period}</p>
+                  </div>
+                  <div className="col-span-12 md:col-span-8">
+                    <h4 className="display-title text-[clamp(1.6rem,2.4vw,2.2rem)] leading-tight text-ink transition-transform duration-300 group-hover:translate-x-1">
+                      {job.title}
+                    </h4>
+                    <p className="mt-1 font-sans text-sm font-medium text-accent-ink">{job.place}</p>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{job.description}</p>
+                    <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+                      {job.badges.join(" / ")}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
-          </motion.div>
-
-          <motion.div
-             initial={{ opacity: 0, x: -20 }}
-             whileInView={{ opacity: 1, x: 0 }}
-             viewport={{ once: true }}
-             transition={{ delay: 0.2 }}
-             className="p-6 rounded-xl bg-indigo-600/10 border border-indigo-500/20"
-          >
-             <div className="flex items-center gap-3 mb-2">
-                <Globe className="w-5 h-5 text-indigo-400" />
-                <h4 className="font-bold text-white">{content.adaptabilityTitle}</h4>
-             </div>
-             <p className="text-sm text-gray-400 leading-relaxed">
-               {content.adaptabilityDescription}
-             </p>
-          </motion.div>
-        </div>
-
-        {/* Work & Travel Column */}
-        <div className="lg:col-span-2 space-y-6">
-           <h3 className="text-xl font-semibold text-white flex items-center gap-2 mb-4">
-             <Plane className="w-5 h-5 text-pink-400" />
-             {content.workTravelTitle}
-           </h3>
-
-           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="p-6 rounded-xl bg-card/40 backdrop-blur-sm border border-white/5 hover:border-pink-500/20 transition-colors"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-               <h4 className="text-lg font-bold text-white">{content.job1Title}</h4>
-               <span className="text-sm text-gray-400">{content.job1Place}</span>
-            </div>
-            <span className="text-xs font-mono text-gray-500 mb-4 block">{content.job1Period}</span>
-            <p className="text-gray-400 text-sm mb-4">
-              {content.job1Description}
-            </p>
-             <div className="flex gap-2">
-               <span className="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-700">{content.job1Badge1}</span>
-               <span className="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-700">{content.job1Badge2}</span>
-             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="p-6 rounded-xl bg-card/40 backdrop-blur-sm border border-white/5 hover:border-pink-500/20 transition-colors"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
-               <h4 className="text-lg font-bold text-white">{content.job2Title}</h4>
-               <span className="text-sm text-gray-400">{content.job2Place}</span>
-            </div>
-            <span className="text-xs font-mono text-gray-500 mb-4 block">{content.job2Period}</span>
-            <p className="text-gray-400 text-sm mb-4">
-              {content.job2Description}
-            </p>
-             <div className="flex gap-2">
-               <span className="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-700">{content.job2Badge1}</span>
-               <span className="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-700">{content.job2Badge2}</span>
-             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>
-  );
+  )
 }

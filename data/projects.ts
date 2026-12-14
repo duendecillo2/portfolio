@@ -14,7 +14,7 @@ export interface Project {
   codeUrl?: string
   imageSrc?: string
   images: string[]
-  imageAspect?: "video" | "portrait"
+  imageAspect?: "video" | "portrait" | "auto"
   videoId?: string // YouTube video ID
 }
 
@@ -36,6 +36,23 @@ export function useProjects() {
 
   // Use useMemo to re-calculate projects when language changes
   const projects: Project[] = useMemo(() => [
+    {
+      id: "rentchain",
+      title: t("projects.rentchain.title"),
+      description: t("projects.rentchain.description"),
+      longDescription: t("projects.rentchain.longDescription"),
+      date: t("projects.rentchain.date"),
+      techStack: ["Aiken", "Plutus V3", "Cardano", "MeshJS", "TypeScript", "React", "Vite", "CIP-30", "Blockfrost", "Yaci DevKit"],
+      demoUrl: "https://alquiler-cardano.vercel.app/",
+      codeUrl: "https://github.com/Gonzalo-Ranieri/alquiler-cardano",
+      imageAspect: "auto",
+      imageSrc: "/images/rentchain-landing.webp",
+      images: [
+        "/images/rentchain-landing.webp",
+        "/images/rentchain-tenant.webp",
+        "/images/rentchain-landlord.webp",
+      ],
+    },
     {
       id: "auction-website",
       title: t("projects.project1.title"),

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Bot, Braces, Cpu, Database, Server } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/language-context";
+import { Reveal, SectionHeading } from "@/components/ui/reveal";
 
 interface Job {
   company: string;
@@ -12,8 +11,6 @@ interface Job {
   description: string;
   techStack: string[];
   achievements: string[];
-  icon: React.ReactNode;
-  color: string;
 }
 
 const baseExperience: Job[] = [
@@ -40,8 +37,6 @@ const baseExperience: Job[] = [
       "Write LLM steps with functional prompts, confidence thresholds and human review routing, so operational data is classified and routed automatically.",
       "Own data modeling, dashboards, docs and cross-functional delivery of stable systems, end to end.",
     ],
-    icon: <Bot className="w-6 h-6" />,
-    color: "bg-rose-500",
   },
   {
     company: "Afrus Impact Technologies Corporation",
@@ -69,8 +64,6 @@ const baseExperience: Job[] = [
       "Integrated OpenAI / Anthropic APIs with custom RAG architectures to automate workflow data extraction, boosting end-user task efficiency by 40%.",
       "Shipped Vue.js / TypeScript front ends, cutting page load times by 25%, and ran Docker, AWS and GitHub Actions for continuous integration and environment consistency.",
     ],
-    icon: <Cpu className="w-6 h-6" />,
-    color: "bg-cyan-500",
   },
   {
     company: "Blue Alba",
@@ -85,8 +78,6 @@ const baseExperience: Job[] = [
       "Enforced code quality standards through peer code reviews and automated unit testing, achieving 95%+ unit-test coverage.",
       "Delivered production-ready documentation for a dashboard serving 200+ daily users.",
     ],
-    icon: <Server className="w-6 h-6" />,
-    color: "bg-pink-500",
   },
   {
     company: "PhysaFlow",
@@ -109,8 +100,6 @@ const baseExperience: Job[] = [
       "Owned compliance and licensing for 20+ official sources, with ISO / IATA QA frameworks and provenance tracking.",
       "Optimized PostgreSQL schemas and analytical SQL for sub-second monitoring latency.",
     ],
-    icon: <Database className="w-6 h-6" />,
-    color: "bg-emerald-500",
   },
   {
     company: "Self-Employed",
@@ -133,8 +122,6 @@ const baseExperience: Job[] = [
       "Delivered 10+ client apps with Next.js, React and Django, cutting 3 weeks off time-to-launch per project.",
       "Developed secure RESTful APIs and user authentication logic with Django, Python, NestJS, and PostgreSQL.",
     ],
-    icon: <Braces className="w-6 h-6" />,
-    color: "bg-purple-500",
   },
 ];
 
@@ -155,6 +142,7 @@ const experienceContent: Record<
     jobs: [
       {
         ...baseExperience[0],
+        period: "Oct 2026 – Presente",
         location: "Estados Unidos · Remoto",
         description:
           "Me hago cargo de los servicios y la automatización de punta a punta: despliego sistemas con LLMs que clasifican y rutean datos operacionales en automático, reduciendo el procesamiento manual en un 40%.",
@@ -217,6 +205,7 @@ const experienceContent: Record<
     jobs: [
       {
         ...baseExperience[0],
+        period: "Out 2026 – Presente",
         location: "Estados Unidos · Remoto",
         description:
           "Responsável por serviços e automação de ponta a ponta: entrego sistemas com LLMs que classificam e roteiam dados operacionais automaticamente, reduzindo o processamento manual em 40%.",
@@ -279,6 +268,7 @@ const experienceContent: Record<
     jobs: [
       {
         ...baseExperience[0],
+        period: "Окт 2026 – наст. время",
         location: "США · Удалённо",
         description:
           "Отвечаю за сервисы и автоматизацию end-to-end: создаю LLM-системы, которые автоматически классифицируют и маршрутизируют операционные данные, сокращая ручную обработку на 40%.",
@@ -341,6 +331,7 @@ const experienceContent: Record<
     jobs: [
       {
         ...baseExperience[0],
+        period: "2026年10月 – 至今",
         location: "美国 · 远程",
         description:
           "端到端负责服务与自动化：交付基于 LLM 的系统，自动完成运营数据的分类与路由，人工处理量减少 40%。",
@@ -399,87 +390,81 @@ const experienceContent: Record<
 };
 
 export function Experience() {
-  const { language } = useLanguage();
-  const content = experienceContent[language];
-  const experience = content.jobs;
+  const { language, t } = useLanguage()
+  const content = experienceContent[language]
 
   return (
-    <section id="experience" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mb-12"
-      >
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-foreground">
-          {content.headingStart} <span className="text-indigo-500">{content.headingAccent}</span>
-        </h2>
-        <div className="h-1 w-20 bg-indigo-500 rounded-full"></div>
-      </motion.div>
+    <section id="experience" className="scroll-mt-20 border-t border-line bg-paper-deep/[0.45] py-20 md:py-28">
+      <div className="shell">
+        <SectionHeading
+          index="04"
+          label={t("nav.experience")}
+          aside="05 roles"
+          title={
+            <>
+              {content.headingStart} <em className="italic text-accent">{content.headingAccent}</em>
+            </>
+          }
+        />
 
-      <div className="space-y-12 relative border-l border-gray-800 ml-3 md:ml-6 pl-8 md:pl-12">
-        {experience.map((job, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="relative"
-          >
-            {/* Timeline Dot with Icon */}
-            <div
-              className={`absolute -left-[54px] md:-left-[74px] top-0 h-10 w-10 md:h-12 md:w-12 rounded-full border-4 border-gray-950 ${job.color} flex items-center justify-center text-white shadow-lg shadow-${job.color}/20`}
-            >
-              {job.icon}
-            </div>
-
-            <div className="glass-card p-6 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-2">
-                <div>
-                  <h3 className="text-xl md:text-2xl font-bold text-white mb-1">{job.role}</h3>
-                  <div className="text-lg font-medium text-indigo-400">{job.company}</div>
-                  <div className="text-xs font-mono text-gray-500 mt-1">{job.location}</div>
+        <div className="mt-12 border-t border-line md:mt-16">
+          {content.jobs.map((job, index) => (
+            <Reveal key={`${job.company}-${job.period}`} delay={index * 0.04}>
+              <article className="group grid grid-cols-12 gap-x-4 gap-y-5 border-b border-line py-9 transition-colors duration-300 hover:bg-paper/60 md:py-12">
+                <div className="col-span-12 md:col-span-3">
+                  <div className="flex items-baseline gap-3 md:flex-col md:gap-1.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
+                      {job.period}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+                      {job.location}
+                    </span>
+                  </div>
+                  {index === 0 ? (
+                    <span className="mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                      <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse-soft" aria-hidden="true" />
+                      Now
+                    </span>
+                  ) : null}
                 </div>
-                <span className="text-sm font-mono text-gray-500 bg-gray-900/50 px-3 py-1 rounded-full border border-gray-800 self-start">
-                  {job.period}
-                </span>
-              </div>
 
-              <p className="text-gray-400 mb-6 leading-relaxed">{job.description}</p>
+                <div className="col-span-12 md:col-span-9">
+                  <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
+                    <h3 className="display-title text-[clamp(2rem,3.8vw,3.4rem)] leading-[0.98] text-ink transition-transform duration-300 group-hover:translate-x-1">
+                      {job.role}
+                    </h3>
+                    <p className="font-sans text-base font-semibold tracking-tight text-accent-ink md:text-right md:text-lg">
+                      {job.company}
+                    </p>
+                  </div>
 
-              <div className="mb-6">
-                <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                  {content.achievementsTitle}
-                </h4>
-                <ul className="space-y-2">
-                  {job.achievements.map((item, i) => (
-                    <li key={i} className="flex items-start text-sm md:text-base text-gray-300">
-                      <span
-                        className={`mr-3 mt-1.5 h-1.5 w-1.5 min-w-[6px] rounded-full ${job.color}`}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-soft md:text-base">
+                    {job.description}
+                  </p>
 
-              {/* Tech Stack Badges */}
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                {job.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-800 text-gray-300 border border-gray-700"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ))}
+                  <div className="mt-7 border-t border-line pt-5">
+                    <p className="eyebrow text-stone">{content.achievementsTitle}</p>
+                    <ul className="mt-4 grid gap-x-6 gap-y-4 md:grid-cols-3">
+                      {job.achievements.map((achievement, achievementIndex) => (
+                        <li key={achievement} className="flex gap-3 text-[13px] leading-relaxed text-ink-soft">
+                          <span className="font-mono text-[10px] tracking-[0.12em] text-accent-ink">
+                            {String(achievementIndex + 1).padStart(2, "0")}
+                          </span>
+                          <span>{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="mt-6 font-mono text-[10px] uppercase leading-6 tracking-[0.1em] text-stone">
+                    {job.techStack.join(" / ")}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
-  );
+  )
 }

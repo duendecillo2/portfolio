@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useParams, notFound } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, ExternalLink, Github } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { useProjects } from "@/data/projects"
 import ImageCarousel from "@/components/ui/image-carousel"
@@ -40,80 +40,94 @@ export default function ProjectPage() {
               : "Loading project..."
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
-        <div className="fixed inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+      <div className="min-h-screen bg-paper text-ink">
         <Navbar />
-        <div className="container mx-auto px-4 pt-24 flex items-center justify-center">
-          <div className="animate-pulse text-gray-400">{loadingText}</div>
+        <div className="shell flex items-center justify-center pt-32">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-stone">{loadingText}</div>
         </div>
       </div>
     )
   }
 
-  // Ensure we have at least one image
   const allImages = project.imageSrc
     ? [project.imageSrc, ...project.images.filter((img) => img !== project.imageSrc)]
     : project.images
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-gray-100">
-      <div className="fixed inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
-      <main className="container mx-auto px-4 pt-24 pb-20 relative z-10">
-        <div className="mb-8">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-gray-400 hover:text-teal-400 transition-colors mb-4"
-          >
-            <ArrowLeft size={16} />
-            <span>{t("projects.backToProjects")}</span>
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-200">
-            {project.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-6">
-            <span>{project.date}</span>
-          </div>
-        </div>
+      <main className="shell pb-24 pt-28 md:pt-32">
+        <Link
+          href="/#projects"
+          className="link-line mb-10 font-mono text-[10px] uppercase tracking-[0.14em] text-stone hover:text-accent-ink"
+        >
+          <ArrowLeft size={13} aria-hidden="true" />
+          <span>{t("projects.backToProjects")}</span>
+        </Link>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            {/* Project Gallery */}
+        <header className="grid grid-cols-12 gap-x-4 gap-y-6 border-b border-line pb-8">
+          <div className="col-span-12">
+            <h1 className="display-title max-w-5xl text-[clamp(2.8rem,6.5vw,6rem)] leading-[0.94] text-ink">
+              {project.title}
+            </h1>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
+              <span>{project.date}</span>
+              {project.demoUrl && project.demoUrl !== "#" ? (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-ink transition-colors hover:text-accent-ink"
+                >
+                  {t("projects.liveDemo")}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              ) : null}
+              {project.codeUrl && project.codeUrl !== "#" ? (
+                <a
+                  href={project.codeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-ink transition-colors hover:text-accent-ink"
+                >
+                  <Github size={13} aria-hidden="true" />
+                  {t("projects.viewCode")}
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </header>
+
+        <div className="mt-10 grid grid-cols-12 gap-x-4 gap-y-12 md:mt-14">
+          <div className="col-span-12 space-y-10 lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
             <section>
-              <h2 className="text-xl font-semibold text-gray-200 mb-4">{t("projects.projectGallery")}</h2>
+              <h2 className="eyebrow mb-4 text-stone">{t("projects.projectGallery")}</h2>
               <ImageCarousel images={allImages} alt={project.title} aspect={project.imageAspect} />
             </section>
 
-            {/* Demo Video */}
-            {project.videoId && (
+            {project.videoId ? (
               <section>
-                <h2 className="text-xl font-semibold text-gray-200 mb-4">{t("projects.demoVideo")}</h2>
+                <h2 className="eyebrow mb-4 text-stone">{t("projects.demoVideo")}</h2>
                 <YouTubeVideo videoId={project.videoId} title={`${project.title} - Demo`} />
               </section>
-            )}
+            ) : null}
           </div>
 
-          <div className="space-y-8">
-            {/* Project Description */}
-            <section className="bg-gray-900/30 backdrop-blur-sm p-6 rounded-xl border border-gray-800/50">
-              <h2 className="text-xl font-semibold text-gray-200 mb-4">{t("projects.description")}</h2>
-              <div className="text-gray-300 space-y-4">
+          <div className="col-span-12 space-y-10 lg:col-span-5 lg:border-l lg:border-line lg:pl-8">
+            <section className="border-t border-line pt-5">
+              <h2 className="eyebrow mb-5 text-stone">{t("projects.description")}</h2>
+              <div className="space-y-5 text-[15px] leading-[1.75] text-ink-soft">
                 {(project.longDescription || project.description).split("\n\n").map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
             </section>
 
-            {/* Technologies */}
-            <section className="bg-gray-900/30 backdrop-blur-sm p-6 rounded-xl border border-gray-800/50">
-              <h2 className="text-xl font-semibold text-gray-200 mb-4">{t("projects.technologies")}</h2>
-              <div className="flex flex-wrap gap-2">
-                {project.techStack.map((tech, index) => (
-                  <span key={index} className="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <section className="border-t border-line pt-5">
+              <h2 className="eyebrow mb-4 text-stone">{t("projects.technologies")}</h2>
+              <p className="font-mono text-[11px] uppercase leading-7 tracking-[0.1em] text-ink-soft">
+                {project.techStack.join(" / ")}
+              </p>
             </section>
           </div>
         </div>
