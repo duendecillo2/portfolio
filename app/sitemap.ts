@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const projects = [
     "rentchain",
+    "nor-dental-pilar",
     "mundo-figus-store",
     "mundo-app",
     "auction-website",

@@ -78,10 +78,18 @@ export const baseProjects: ProjectBase[] = [
   },
   {
     id: "dental",
-    featured: false,
-    tags: ["React", "CSS Modules", "React Icons", "Interactive UI"],
-    video: "https://youtu.be/pp_iJ4TESk0",
-    images: ["/images/ND1.png", "/images/ND2.png", "/images/ND3.png", "/images/ND4.png"],
+    detailId: "nor-dental-pilar",
+    featured: true,
+    tags: ["Next.js", "React", "Accessible Tabs", "Responsive Design", "Local SEO", "WhatsApp Booking", "Vercel"],
+    link: "https://www.nordentalpilar.com.ar/",
+    images: [
+      "/images/nordental-hero.webp",
+      "/images/nordental-criterion.webp",
+      "/images/nordental-process.webp",
+      "/images/nordental-specialist.webp",
+      "/images/nordental-consultorio.webp",
+      "/images/nordental-mobile.webp",
+    ],
   },
   {
     id: "analytics",
@@ -155,13 +163,14 @@ export const projectsContent: Record<Language, ProjectsLocaleContent> = {
         ],
       },
       dental: {
-        title: "Dental Clinic Platform",
+        title: "Nordental Pilar — Dental Clinic Platform",
         description:
-          "A comprehensive landing page for a dental practice featuring interactive treatment modals, location services, and patient FAQs.",
+          "Editorial website for Nordental Pilar, the dental implant practice of Dr. Oscar Alberto Canguillen in Pilar, Buenos Aires: treatments, a four-step implant protocol, clinic gallery, FAQ and WhatsApp booking.",
         highlights: [
-          "Designed a clean, trustworthy UI with accessible navigation.",
-          "Implemented custom modals for detailed procedure information.",
-          "Integrated location services and responsive FAQ sections.",
+          "Designed and built the new site around a clear editorial concept: implants explained with criteria, craft and time, instead of generic clinic copy.",
+          "Implemented the four-step implant protocol (evaluation, placement, integration, crown) as accessible tabs paired with a custom technical illustration.",
+          "Structured treatments, doctor profile, clinic spaces and FAQ into one clear narrative for patients, with WhatsApp booking as the main conversion path.",
+          "Responsive from 390px mobile to desktop, with local SEO metadata and a fast Next.js deployment on Vercel.",
         ],
       },
       mundo: {
@@ -244,13 +253,14 @@ export const projectsContent: Record<Language, ProjectsLocaleContent> = {
         ],
       },
       dental: {
-        title: "Plataforma de Clínica Dental",
+        title: "Nordental Pilar — Plataforma Dental",
         description:
-          "Landing page integral para una clínica dental con modales interactivos, servicios de ubicación y FAQs para pacientes.",
+          "Sitio editorial para Nordental Pilar, el consultorio de implantología dental del Dr. Oscar Alberto Canguillen en Pilar, Buenos Aires: tratamientos, protocolo de implantes en cuatro etapas, galería del consultorio, FAQ y turnos por WhatsApp.",
         highlights: [
-          "Diseñé una UI limpia y confiable con navegación accesible.",
-          "Implementé modales personalizados para información detallada de tratamientos.",
-          "Integré servicios de ubicación y secciones FAQ responsivas.",
+          "Diseñé y construí el nuevo sitio con un concepto editorial claro: explicar los implantes con criterio, oficio y tiempo, en lugar de copy genérico de clínica.",
+          "Implementé el protocolo de implantes en cuatro etapas (evaluación, colocación, integración, corona) como tabs accesibles con una ilustración técnica propia.",
+          "Organicé tratamientos, perfil del doctor, espacios del consultorio y preguntas frecuentes en una narrativa clara para pacientes, con turnos por WhatsApp como principal camino de conversión.",
+          "Responsive de 390px a desktop, con metadata de SEO local y un deploy rápido de Next.js en Vercel.",
         ],
       },
       mundo: {
@@ -333,13 +343,14 @@ export const projectsContent: Record<Language, ProjectsLocaleContent> = {
         ],
       },
       dental: {
-        title: "Plataforma de Clínica Odontológica",
+        title: "Nordental Pilar — Plataforma Odontológica",
         description:
-          "Landing page completa para clínica odontológica com modais interativos, localização e FAQ.",
+          "Site editorial para a Nordental Pilar, o consultório de implantodontia do Dr. Oscar Alberto Canguillen em Pilar, Buenos Aires: tratamentos, protocolo de implantes em quatro etapas, galeria do consultório, FAQ e agendamento por WhatsApp.",
         highlights: [
-          "UI limpa e confiável com navegação acessível.",
-          "Modais personalizados para detalhes de tratamentos.",
-          "Seções responsivas com serviços de localização e FAQ.",
+          "Desenhei e construí o novo site com um conceito editorial claro: explicar implantes com critério, ofício e tempo, em vez de texto genérico de clínica.",
+          "Implementei o protocolo de implantes em quatro etapas (avaliação, colocação, integração, coroa) como abas acessíveis com uma ilustração técnica própria.",
+          "Organizei tratamentos, perfil do dentista, espaços do consultório e perguntas frequentes em uma narrativa clara para pacientes, com agendamento por WhatsApp como principal caminho de conversão.",
+          "Responsivo de 390px ao desktop, com metadados de SEO local e deploy rápido de Next.js na Vercel.",
         ],
       },
       mundo: {
@@ -422,13 +433,14 @@ export const projectsContent: Record<Language, ProjectsLocaleContent> = {
         ],
       },
       dental: {
-        title: "Платформа Стоматологической Клиники",
+        title: "Nordental Pilar — стоматологическая платформа",
         description:
-          "Комплексный лендинг с интерактивными модулями лечения, локацией и FAQ.",
+          "Редакционный сайт клиники Nordental Pilar — стоматологической имплантологии доктора Оскара Альберто Кангильена (Dr. Oscar Alberto Canguillen) в Пиларе, Буэнос-Айрес: лечение, четырёхэтапный протокол имплантации, галерея клиники, FAQ и запись через WhatsApp.",
         highlights: [
-          "Разработал чистый и доверительный UI с доступной навигацией.",
-          "Реализовал кастомные модальные окна для процедур.",
-          "Интегрировал сервисы локации и адаптивный FAQ.",
+          "Спроектировал и собрал новый сайт вокруг ясной редакционной идеи: объяснить имплантацию через критерий, опыт и время вместо типичного текста клиники.",
+          "Реализовал четырёхэтапный протокол имплантации (оценка, установка, интеграция, коронка) в виде доступных вкладок с собственной технической иллюстрацией.",
+          "Структурировал лечение, профиль врача, пространство клиники и FAQ в понятный нарратив для пациентов с записью через WhatsApp как основным путём конверсии.",
+          "Адаптив от 390px до десктопа, локальные SEO-метаданные и быстрый деплой Next.js на Vercel.",
         ],
       },
       mundo: {
@@ -510,12 +522,14 @@ export const projectsContent: Record<Language, ProjectsLocaleContent> = {
         ],
       },
       dental: {
-        title: "牙科诊所平台",
-        description: "为牙科诊所打造的综合落地页，包含交互式治疗弹窗、定位服务与患者 FAQ。",
+        title: "Nordental Pilar — 牙科诊所平台",
+        description:
+          "为布宜诺斯艾利斯省皮拉尔市 Nordental Pilar 口腔种植诊所（Dr. Oscar Alberto Canguillen）打造的品牌网站：诊疗项目、四步种植流程、诊所空间、常见问题与 WhatsApp 预约。",
         highlights: [
-          "设计了清晰可信且可访问的界面。",
-          "实现了用于治疗细节展示的定制弹窗。",
-          "集成定位服务与响应式 FAQ 模块。",
+          "围绕清晰的编辑概念设计并搭建新网站：以专业判断、经验与时间解释种植牙，而不是通用的诊所文案。",
+          "将四步种植流程（评估、植入、骨结合、牙冠）实现为无障碍标签页，并配以定制的技术插画。",
+          "把诊疗项目、医生介绍、诊所空间与常见问题组织成面向患者的清晰叙事，以 WhatsApp 预约为主要转化路径。",
+          "从 390px 手机到桌面端完整响应式，配置本地 SEO 元数据，并在 Vercel 上快速部署 Next.js。",
         ],
       },
       mundo: {

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 const projectTitles: Record<string, string> = {
   rentchain: "RentChain — Cardano Rental Escrow",
+  "nor-dental-pilar": "Nordental Pilar — Dental Clinic Platform",
   "mundo-figus-store": "Mundo Figus Store",
   "mundo-app": "MundoFigus Mobile App",
   "auction-website": "Real-Time Auction Platform",

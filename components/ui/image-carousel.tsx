@@ -76,7 +76,7 @@ export default function ImageCarousel({ images, alt, aspect = "auto" }: ImageCar
           Plate {String(currentIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
         </span>
         {images.length > 1 ? (
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-1">
             {images.map((_, index) => (
               <button
                 key={index}
@@ -84,11 +84,15 @@ export default function ImageCarousel({ images, alt, aspect = "auto" }: ImageCar
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to image ${index + 1}`}
                 aria-current={index === currentIndex}
-                className={cn(
-                  "h-px w-5 transition-colors",
-                  index === currentIndex ? "bg-accent" : "bg-line hover:bg-ink",
-                )}
-              />
+                className="flex h-9 w-7 items-center"
+              >
+                <span
+                  className={cn(
+                    "block h-px w-full transition-colors",
+                    index === currentIndex ? "bg-accent" : "bg-line hover:bg-ink",
+                  )}
+                />
+              </button>
             ))}
           </span>
         ) : null}

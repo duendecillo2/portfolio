@@ -33,7 +33,7 @@ function ProjectMedia({
       <div
         className={cn(
           "relative overflow-hidden border border-line-strong bg-paper-deep",
-          project.imageFit === "contain" ? "aspect-[4/5]" : "aspect-[4/3]",
+          project.imageFit === "contain" ? "aspect-[4/5]" : "aspect-[16/10]",
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -66,11 +66,21 @@ function ProjectMedia({
           {String(images.length).padStart(2, "0")}
         </span>
         {images.length > 1 ? (
-          <span className="flex items-center gap-3">
-            <button type="button" onClick={prev} aria-label="Previous image" className="transition-colors hover:text-accent-ink">
+          <span className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous image"
+              className="inline-flex h-9 w-9 items-center justify-center border border-line text-sm transition-colors hover:border-accent-ink hover:text-accent-ink"
+            >
               ←
             </button>
-            <button type="button" onClick={next} aria-label="Next image" className="transition-colors hover:text-accent-ink">
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next image"
+              className="inline-flex h-9 w-9 items-center justify-center border border-line text-sm transition-colors hover:border-accent-ink hover:text-accent-ink"
+            >
               →
             </button>
           </span>
