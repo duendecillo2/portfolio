@@ -96,7 +96,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
             <Link
-              href="#contact"
+              href="/#contact"
               className="hidden h-9 items-center border border-ink bg-ink px-3.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper transition-colors hover:border-accent-hover hover:bg-accent-hover md:inline-flex"
             >
               {t("nav.contact")}

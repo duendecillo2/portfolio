@@ -1,4 +1,5 @@
 export const SITE = {
+  url: "https://portfolio-martin-canguillen.vercel.app",
   name: "Juan Martin Canguillen",
   email: "jmcanguillen@gmail.com",
   linkedin: "https://linkedin.com/in/mcanguillen",

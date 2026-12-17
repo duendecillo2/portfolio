@@ -4,6 +4,7 @@ import { IBM_Plex_Mono, Instrument_Serif, Inter_Tight } from "next/font/google"
 import "./globals.css"
 import { LanguageProvider } from "@/contexts/language-context"
 import LanguageHtmlUpdater from "@/components/language-html-updater"
+import { SITE } from "@/lib/site"
 
 const serif = Instrument_Serif({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 })
 
-const siteUrl = "https://portfolio-martin-canguillen.vercel.app"
+const siteUrl = SITE.url
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,10 +54,6 @@ export const metadata: Metadata = {
     "Aiken",
   ],
   manifest: "/site.webmanifest",
-  robots: {
-    index: true,
-    follow: true,
-  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

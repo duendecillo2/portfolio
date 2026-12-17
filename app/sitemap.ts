@@ -1,22 +1,14 @@
 import type { MetadataRoute } from "next"
-
-const siteUrl = "https://portfolio-martin-canguillen.vercel.app"
+import { SITE } from "@/lib/site"
+import { PROJECT_IDS } from "@/lib/projects"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  const projects = [
-    "rentchain",
-    "nor-dental-pilar",
-    "mundo-figus-store",
-    "mundo-app",
-    "auction-website",
-    "ticket-system",
-  ]
 
   return [
-    { url: siteUrl, lastModified: now, changeFrequency: "monthly", priority: 1 },
-    ...projects.map((id) => ({
-      url: `${siteUrl}/projects/${id}`,
+    { url: SITE.url, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    ...PROJECT_IDS.map((id) => ({
+      url: `${SITE.url}/projects/${id}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,

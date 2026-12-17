@@ -155,7 +155,7 @@ export function Hero() {
                 transition={{ duration: 0.7, delay: 0.06, ease }}
               >
                 Juan Martin
-              </motion.span>
+              </motion.span>{" "}
               <motion.span
                 className="block italic text-accent"
                 initial={reduceMotion ? false : { opacity: 0, y: 28 }}
